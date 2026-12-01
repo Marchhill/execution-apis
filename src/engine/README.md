@@ -8,6 +8,7 @@ This API is in *active development* and currently specified in markdown document
 Proposed extensions independent of fork scheduling:
 
 - [EIP-8288 dependency proofs](./eip-8288.md)
+- [EIP-8288 inclusion-list integration](./eip-8288-focil.md)
 
 ## References
 * [Engine API: A Visual Guide](https://hackmd.io/@danielrachi/engine_api)
