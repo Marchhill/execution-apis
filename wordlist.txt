@@ -133,3 +133,10 @@ yaml
 yParity
 ZK
 ZkExecutionErrors
+devnet
+FOCIL
+getinclusionlistverdictv
+OmissionClaimV
+OmissionClaimsV
+InclusionListsV
+ILs

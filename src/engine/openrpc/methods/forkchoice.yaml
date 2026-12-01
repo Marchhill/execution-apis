@@ -264,7 +264,7 @@
   result:
     name: Response object
     schema:
-      $ref: '#/components/schemas/ForkchoiceUpdatedResponseV2'
+      $ref: '#/components/schemas/ForkchoiceUpdatedResponseV1'
   errors:
     - code: -38002
       message: Invalid forkchoice state
@@ -301,9 +301,7 @@
             parentBeaconBlockRoot: '0x11f780a954bcba8889998e4e61deaae6388dd2391e9c810bd9c94962cc1eadc1'
             slotNumber: '0x1'
             targetGasLimit: '0x1c9c380'
-            inclusionListTransactions:
-              - '0xf865808506fc23ac00830124f8940101010101010101010101010101010101010101018031a02c4d88bfdc2f6dbf82c33d235c4e785e9fc23b2d0fc7b9d20fc5e9674f1f9d15a016d6d69b925cf26128683ab4a096e196fbb1142d6c6d4e8d3481b9bef1bd0f65'
-              - '0x02f86c0701843b9aca008506fc23ac00830124f89402020202020202020202020202020202020202020180c080a039409b4e5603dd8c3cf38232348661a8e99ac518396eeaa128ec9ec2a3eb8127a06b21ab956f5f138cb44fda1a9055bd08980ea4f8040d877c00dac025608d0d95'
+            inclusionLists: [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
         - name: Custody columns
           value: '0xffffffffffffffffffffffffffffffff'
       result:
