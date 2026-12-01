@@ -11,3 +11,13 @@
       maxItems: 8192
       items:
         $ref: '#/components/schemas/InclusionListTransactionV1'
+- name: engine_getInclusionListV2
+  summary: Obtains an inclusion list based on the local view of the mempool
+  externalDocs:
+    description: Method specification
+    url: https://github.com/ethereum/execution-apis/blob/main/src/engine/eip-8288-focil.md#engine_getinclusionlistv2
+  params: []
+  result:
+    name: Inclusion list with proof
+    schema:
+      $ref: '#/components/schemas/InclusionListV1'

@@ -1,0 +1,27 @@
+InclusionListV1:
+  title: Inclusion list with proof V1
+  type: object
+  required:
+    - transactions
+    - inclusionProof
+  properties:
+    transactions:
+      type: array
+      maxItems: 8192
+      items:
+        $ref: '#/components/schemas/InclusionListTransactionV1'
+    inclusionProof:
+      title: Inclusion list proof
+      description: SSZ-serialized core inclusion-list proof container, or null if unavailable
+      oneOf:
+        - allOf:
+            - $ref: '#/components/schemas/bytes'
+            - maxLength: 2621442
+        - type: 'null'
+ProofInclusionListsV1:
+  title: Proof-carrying inclusion lists by committee position
+  type: array
+  minItems: 16
+  maxItems: 16
+  items:
+    $ref: '#/components/schemas/InclusionListV1'

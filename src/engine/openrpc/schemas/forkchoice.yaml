@@ -142,3 +142,32 @@ PayloadAttributesV5:
       $ref: '#/components/schemas/PayloadAttributesV4/properties/targetGasLimit'
     inclusionLists:
       $ref: '#/components/schemas/InclusionListsV1'
+PayloadAttributesV6:
+  title: Payload attributes object V6
+  type: object
+  required:
+    - timestamp
+    - prevRandao
+    - suggestedFeeRecipient
+    - withdrawals
+    - parentBeaconBlockRoot
+    - slotNumber
+    - targetGasLimit
+    - inclusionLists
+  properties:
+    timestamp:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/timestamp'
+    prevRandao:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/prevRandao'
+    suggestedFeeRecipient:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/suggestedFeeRecipient'
+    withdrawals:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/withdrawals'
+    parentBeaconBlockRoot:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/parentBeaconBlockRoot'
+    slotNumber:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/slotNumber'
+    targetGasLimit:
+      $ref: '#/components/schemas/PayloadAttributesV5/properties/targetGasLimit'
+    inclusionLists:
+      $ref: '#/components/schemas/ProofInclusionListsV1'
