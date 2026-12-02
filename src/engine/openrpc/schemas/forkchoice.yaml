@@ -154,6 +154,7 @@ PayloadAttributesV5:
       $ref: '#/components/schemas/PayloadAttributesV4/properties/targetGasLimit'
     inclusionLists:
       title: Inclusion lists
+      description: Inclusion lists in committee order, unchanged and without cross-list deduplication; an empty list represents a position with no applicable IL.
       type: array
       items:
         type: array

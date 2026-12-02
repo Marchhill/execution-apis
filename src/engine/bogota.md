@@ -63,6 +63,8 @@ This structure has the syntax of [`PayloadAttributesV4`](./amsterdam.md#payloada
 - `targetGasLimit`: `QUANTITY`, 64 Bits - target value for the `gasLimit` field of the new payload
 - `inclusionLists`: `Array of Array of DATA` - A two-dimensional array of transaction objects, each object is a byte list (`DATA`).
 
+`inclusionLists` contains one entry per IL committee position, in committee order. Each entry is the member's IL unchanged, or `[]` if no IL applies. Lists **MUST NOT** be merged or deduplicated against one another.
+
 ### PayloadStatusV2
 
 This structure has the syntax of `PayloadStatusV1` and appends a single field: `inclusionListSatisfied`
@@ -106,7 +108,7 @@ Method parameter list is extended with `inclusionLists` and `omissionClaims`.
   2. `expectedBlobVersionedHashes`: `Array of DATA`, 32 Bytes - Array of expected blob versioned hashes to validate.
   3. `parentBeaconBlockRoot`: `DATA`, 32 Bytes - Root of the parent beacon block.
   4. `executionRequests`: `Array of DATA` - List of execution layer triggered requests. Each list element is a `requests` byte array as defined by [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685). The first byte of each element is the `request_type` and the remaining bytes are the `request_data`. Elements of the list **MUST** be ordered by `request_type` in ascending order. Elements with empty `request_data` **MUST** be excluded from the list.
-  5. `inclusionLists`: `Array of Array of DATA` - A two-dimensional array of transaction objects, each object is a byte list (`DATA`).
+  5. `inclusionLists`: `Array of Array of DATA` - Inclusion lists in the same form as [`PayloadAttributesV5.inclusionLists`](#payloadattributesv5).
   6. `omissionClaims`: `Array of OmissionClaimV1` - Array of [`OmissionClaimV1`](#omissionclaimv1) objects. The array **MUST NOT** contain more than `MAX_OMISSION_CLAIMS` elements.
 * timeout: 6s
 
@@ -134,6 +136,8 @@ This method follows the same specification as [`engine_newPayloadV5`](./amsterda
     2. Otherwise, `inclusionListSatisfied` **MUST** be `null`.
 
 4. Client software **MUST** retain `inclusionLists` and `omissionClaims` for a payload with `ACCEPTED` status. Client software **MAY** discard them once the payload is no longer the tip of a branch.
+
+5. Client software **MUST NOT** reject a payload solely because a transaction in `inclusionLists` is malformed (e.g., an arbitrary byte string). Such transactions must be tolerated in accordance with [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805).
 
 ### engine_getPayloadV7
 
@@ -163,9 +167,6 @@ This method follows the same specification as [`engine_getPayloadV6`](./amsterda
 1. Client software **MUST** return `-38005: Unsupported fork` error if the `timestamp` of the built payload does not fall within the time frame of the Bogota fork.
 
 2. `omissionClaims` **MUST NOT** have more than `MAX_OMISSION_CLAIMS` elements. Each claim **MUST** specify the `transactionHash` of a distinct transaction that was provided in `inclusionLists` to the payload build process and is not included in `executionPayload`. Its `evaluationIndex` **MUST NOT** exceed `len(executionPayload.transactions)`.
-
-4. Client software **MUST NOT** reject a payload solely because a transaction in `inclusionLists` is malformed
-(e.g., an arbitrary byte string). Such transactions must be tolerated in accordance with [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805).
 
 ### engine_getInclusionListV1
 

@@ -1102,6 +1102,7 @@
         items:
           $ref: '#/components/schemas/bytes'
     - name: Inclusion lists
+      description: Inclusion lists in committee order, unchanged and without cross-list deduplication; an empty list represents a position with no applicable IL.
       required: true
       schema:
         title: Inclusion lists
